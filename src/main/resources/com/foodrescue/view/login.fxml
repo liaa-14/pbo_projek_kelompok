@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.LoginController" styleClass="login-root">
+    <VBox styleClass="login-hero" prefWidth="470" minWidth="470" alignment="CENTER_LEFT" spacing="16">
+        <Label text="FoodRescue" styleClass="hero-title"/>
+        <Label text="Penyelamatan Makanan Berlebih" styleClass="hero-sub"/>
+        <Label styleClass="hero-text" wrapText="true"
+               text="Menghubungkan restoran dan penjual makanan dengan orang yang membutuhkan. Kurangi sampah makanan, perbanyak kebaikan."/>
+        <Region prefHeight="10"/>
+        <VBox styleClass="demo-box" spacing="4">
+            <Label text="Akun demo (kata sandi: 123456)" styleClass="demo-text" style="-fx-font-weight: bold;"/>
+            <Label text="Penyedia  : sari@demo.com" styleClass="demo-text"/>
+            <Label text="Penerima : rina@demo.com" styleClass="demo-text"/>
+        </VBox>
+    </VBox>
+    <StackPane HBox.hgrow="ALWAYS" styleClass="login-right">
+        <VBox styleClass="card" prefWidth="400" maxWidth="-Infinity" maxHeight="-Infinity" spacing="14">
+            <HBox spacing="8">
+                <Button fx:id="btnTabLogin" text="Masuk" styleClass="tab-button" onAction="#showLogin"/>
+                <Button fx:id="btnTabRegister" text="Daftar" styleClass="tab-button" onAction="#showRegister"/>
+            </HBox>
+
+            <VBox fx:id="paneLogin" spacing="10">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="txtEmail" promptText="nama@email.com"/>
+                <Label text="Kata sandi" styleClass="field-label"/>
+                <PasswordField fx:id="txtPassword" promptText="Kata sandi" onAction="#onLogin"/>
+                <Label fx:id="lblLoginError" styleClass="error-text" wrapText="true"/>
+                <Button text="Masuk" styleClass="btn-primary" maxWidth="Infinity" onAction="#onLogin"/>
+            </VBox>
+
+            <VBox fx:id="paneRegister" spacing="10" visible="false" managed="false">
+                <Label text="Daftar sebagai" styleClass="field-label"/>
+                <ComboBox fx:id="cbRole" maxWidth="Infinity"/>
+                <Label text="Nama lengkap" styleClass="field-label"/>
+                <TextField fx:id="txtRegNama" promptText="Nama lengkap"/>
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="txtRegEmail" promptText="nama@email.com"/>
+                <Label text="Kata sandi (min. 6 karakter)" styleClass="field-label"/>
+                <PasswordField fx:id="txtRegPassword" promptText="Kata sandi"/>
+                <Label fx:id="lblRegExtra1" styleClass="field-label"/>
+                <TextField fx:id="txtRegExtra1"/>
+                <Label fx:id="lblRegExtra2" text="Alamat usaha" styleClass="field-label"/>
+                <TextField fx:id="txtRegExtra2" promptText="Alamat lengkap"/>
+                <Label fx:id="lblRegError" styleClass="error-text" wrapText="true"/>
+                <Button text="Daftar" styleClass="btn-primary" maxWidth="Infinity" onAction="#onRegister"/>
+            </VBox>
+        </VBox>
+    </StackPane>
+</HBox>

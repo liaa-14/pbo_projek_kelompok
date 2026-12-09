@@ -1,0 +1,6 @@
+id,penyediaId,nama,jumlah,satuan,batas,lokasi,deskripsi,status
+1,1,Nasi Ayam Goreng,12,porsi,2026-12-31 21:00,Jl. Kartini No. 12 Bandar Lampung,Nasi ayam goreng sisa catering masih hangat,Tersedia
+2,1,Sayur Lodeh,8,porsi,2026-12-31 20:00,Jl. Kartini No. 12 Bandar Lampung,Sayur lodeh dengan tempe dalam wadah tertutup,Tersedia
+3,2,Roti Tawar Cokelat,20,bungkus,2027-01-02 18:00,Jl. Raden Intan No. 5 Bandar Lampung,Roti sisa produksi hari ini kemasan tertutup,Tersedia
+4,2,Donat Aneka Rasa,15,buah,2026-12-31 22:00,Jl. Raden Intan No. 5 Bandar Lampung,Donat gula cokelat dan stroberi,Tersedia
+5,1,Nasi Kotak Rapat,0,kotak,2026-12-08 19:00,Jl. Kartini No. 12 Bandar Lampung,Nasi kotak sisa acara rapat kantor,Sudah Diambil

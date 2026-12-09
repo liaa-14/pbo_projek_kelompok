@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.InputMakananController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="18">
+        <VBox spacing="2">
+            <Label text="Input Makanan Berlebih" styleClass="page-title"/>
+            <Label text="Isi data makanan yang ingin dibagikan." styleClass="page-subtitle"/>
+        </VBox>
+        <VBox styleClass="card" spacing="10" maxWidth="640">
+            <Label text="Nama makanan" styleClass="field-label"/>
+            <TextField fx:id="txtNama" promptText="Contoh: Nasi ayam goreng"/>
+            <HBox spacing="14">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Jumlah" styleClass="field-label"/>
+                    <TextField fx:id="txtJumlah"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Satuan" styleClass="field-label"/>
+                    <ComboBox fx:id="cbSatuan" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="14">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Batas konsumsi (tanggal)" styleClass="field-label"/>
+                    <DatePicker fx:id="dpTanggal" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Jam (contoh 20:30)" styleClass="field-label"/>
+                    <TextField fx:id="txtJam"/>
+                </VBox>
+            </HBox>
+            <Label text="Lokasi pengambilan" styleClass="field-label"/>
+            <TextField fx:id="txtLokasi" promptText="Alamat pengambilan"/>
+            <Label text="Deskripsi (opsional)" styleClass="field-label"/>
+            <TextArea fx:id="txtDeskripsi" prefRowCount="3" wrapText="true"/>
+            <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
+            <HBox spacing="10">
+                <Button text="Simpan Makanan" styleClass="btn-primary" onAction="#onSimpan"/>
+                <Button text="Reset" styleClass="btn-secondary" onAction="#onReset"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

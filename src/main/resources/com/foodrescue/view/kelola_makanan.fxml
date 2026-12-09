@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.KelolaMakananController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="14">
+        <HBox alignment="CENTER_LEFT">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Kelola Makanan" styleClass="page-title"/>
+                <Label text="Ubah status makanan dan proses permintaan yang masuk." styleClass="page-subtitle"/>
+            </VBox>
+            <Button text="+ Tambah Makanan" styleClass="btn-primary" onAction="#onTambah"/>
+        </HBox>
+
+        <Label text="Makanan Saya" styleClass="section-title"/>
+        <TableView fx:id="tblMakanan" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colNama" text="Nama Makanan"/>
+                <TableColumn fx:id="colJumlah" text="Jumlah"/>
+                <TableColumn fx:id="colBatas" text="Batas Konsumsi"/>
+                <TableColumn fx:id="colStatus" text="Status"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button text="Tandai Sudah Diambil / Tersedia" styleClass="btn-secondary" onAction="#onUbahStatus"/>
+            <Button text="Hapus" styleClass="btn-danger" onAction="#onHapus"/>
+        </HBox>
+
+        <Label text="Permintaan Masuk" styleClass="section-title"/>
+        <TableView fx:id="tblPermintaan" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colPmMakanan" text="Makanan"/>
+                <TableColumn fx:id="colPmPenerima" text="Penerima"/>
+                <TableColumn fx:id="colPmJumlah" text="Jumlah"/>
+                <TableColumn fx:id="colPmCatatan" text="Catatan"/>
+                <TableColumn fx:id="colPmStatus" text="Status"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10">
+            <Button text="Setujui" styleClass="btn-primary" onAction="#onSetujui"/>
+            <Button text="Tolak" styleClass="btn-danger" onAction="#onTolak"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.RiwayatController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="16">
+        <Label fx:id="lblJudul" styleClass="page-title"/>
+        <TableView fx:id="tblRiwayat" prefHeight="480">
+            <columns>
+                <TableColumn fx:id="colTanggal" text="Tanggal"/>
+                <TableColumn fx:id="colMakanan" text="Makanan"/>
+                <TableColumn fx:id="colPihak" text="Pihak"/>
+                <TableColumn fx:id="colJumlah" text="Jumlah"/>
+                <TableColumn fx:id="colStatus" text="Status"/>
+            </columns>
+        </TableView>
+    </VBox>
+</ScrollPane>

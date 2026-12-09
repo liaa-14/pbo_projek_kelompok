@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.DetailMakananController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="18">
+        <Button text="&#8592; Kembali ke Dashboard" styleClass="btn-secondary" onAction="#onKembali"/>
+        <VBox styleClass="card" spacing="14" maxWidth="720">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label fx:id="lblNama" styleClass="page-title" wrapText="true"/>
+                <Label fx:id="lblStatus"/>
+            </HBox>
+            <GridPane hgap="18" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="170" prefWidth="170"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Penyedia" styleClass="info-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblPenyedia" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Lokasi pengambilan" styleClass="info-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblLokasi" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Jumlah tersedia" styleClass="info-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblJumlah" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Batas waktu konsumsi" styleClass="info-key" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="lblBatas" styleClass="time-left" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Deskripsi" styleClass="info-key" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                <Label fx:id="lblDeskripsi" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Label fx:id="lblInfo" styleClass="muted" wrapText="true"/>
+            <Button fx:id="btnMinta" text="Ajukan Permintaan Pengambilan" styleClass="btn-primary" onAction="#onMinta"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

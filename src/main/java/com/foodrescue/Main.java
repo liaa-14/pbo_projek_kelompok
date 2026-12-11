@@ -34,6 +34,7 @@ public class Main {
 
     public static User user;               // user yang sedang login
     public static Makanan makananDipilih;  // makanan yang sedang dilihat
+    public static Makanan makananEdit; // makanan yang akan diedit (null = tambah baru)
 
     private static void mulai(Stage s) {
         stage = s;

@@ -8,12 +8,12 @@
         <Label text="Profil &amp; Statistik" styleClass="page-title"/>
         <HBox spacing="16">
             <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                <Label fx:id="lblStat" styleClass="stat-value"/>
+                <Label fx:id="lblStat" styleClass="stat-value-small" wrapText="true"/>
                 <Label fx:id="lblStatJudul" styleClass="stat-label"/>
             </VBox>
             <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                 <Label fx:id="lblTransaksi" styleClass="stat-value"/>
-                <Label text="Jumlah Transaksi" styleClass="stat-label"/>
+                <Label text="Total Permintaan" styleClass="stat-label"/>
             </VBox>
             <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                 <Label fx:id="lblMenunggu" styleClass="stat-value"/>
@@ -32,6 +32,17 @@
                     <Label fx:id="lblInfo" wrapText="true"/>
                 </VBox>
             </HBox>
+        </VBox>
+        <VBox styleClass="card" maxWidth="640" spacing="8">
+            <Label text="Edit Profil" styleClass="section-title"/>
+            <Label text="Nama lengkap" styleClass="field-label"/>
+            <TextField fx:id="txtNama"/>
+            <Label fx:id="lblExtra1" styleClass="field-label"/>
+            <TextField fx:id="txtExtra1"/>
+            <Label fx:id="lblExtra2" text="Alamat usaha" styleClass="field-label"/>
+            <TextField fx:id="txtExtra2"/>
+            <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
+            <Button text="Simpan Profil" styleClass="btn-primary" onAction="#onSimpanProfil"/>
         </VBox>
     </VBox>
 </ScrollPane>

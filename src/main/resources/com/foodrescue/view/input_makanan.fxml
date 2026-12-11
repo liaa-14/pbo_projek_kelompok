@@ -6,7 +6,7 @@
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.InputMakananController" fitToWidth="true" styleClass="page-scroll">
     <VBox styleClass="page" spacing="18">
         <VBox spacing="2">
-            <Label text="Input Makanan Berlebih" styleClass="page-title"/>
+            <Label fx:id="lblJudul" text="Input Makanan Berlebih" styleClass="page-title"/>
             <Label text="Isi data makanan yang ingin dibagikan." styleClass="page-subtitle"/>
         </VBox>
         <VBox styleClass="card" spacing="10" maxWidth="640">
@@ -34,11 +34,12 @@
             </HBox>
             <Label text="Lokasi pengambilan" styleClass="field-label"/>
             <TextField fx:id="txtLokasi" promptText="Alamat pengambilan"/>
-            <Label text="Deskripsi (opsional)" styleClass="field-label"/>
+            <Label text="Deskripsi (opsional, maks. 250 karakter)" styleClass="field-label"/>
             <TextArea fx:id="txtDeskripsi" prefRowCount="3" wrapText="true"/>
             <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
             <HBox spacing="10">
-                <Button text="Simpan Makanan" styleClass="btn-primary" onAction="#onSimpan"/>
+                <Button fx:id="btnSimpan" text="Simpan Makanan" styleClass="btn-primary"
+                    onAction="#onSimpan"/>
                 <Button text="Reset" styleClass="btn-secondary" onAction="#onReset"/>
             </HBox>
         </VBox>

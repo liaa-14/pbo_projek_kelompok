@@ -1,5 +1,5 @@
 id,role,nama,email,password,info1,info2
-1,PENYEDIA,Bu Sari,sari@demo.com,123456,Warung Makan Bu Sari,Jl. Kartini No. 12 Bandar Lampung
-2,PENYEDIA,Pak Rizky,roti@demo.com,123456,Toko Roti Manis,Jl. Raden Intan No. 5 Bandar Lampung
-3,PENERIMA,Rina,rina@demo.com,123456,0812-3456-7890,
-4,PENERIMA,Panti Harapan,panti@demo.com,123456,0821-1111-2222,
+1,PENYEDIA,Bu Sari,sari@demo.com,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,Warung Makan Bu Sari,Jl. Kartini No. 12 Bandar Lampung
+2,PENYEDIA,Pak Rizky,roti@demo.com,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,Toko Roti Manis,Jl. Raden Intan No. 5 Bandar Lampung
+3,PENERIMA,Rina,rina@demo.com,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,0812-3456-7890,
+4,PENERIMA,Panti Harapan,panti@demo.com,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,0821-1111-2222,

@@ -27,7 +27,9 @@
                 <Label text="Deskripsi" styleClass="info-key" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
                 <Label fx:id="lblDeskripsi" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
             </GridPane>
-            <Label fx:id="lblInfo" styleClass="muted" wrapText="true"/>
+            <Label styleClass="muted" wrapText="true" 
+                   text="Panduan pengambilan: periksa alamat lokasi, lalu hubungi penyedia setelah permintaan disetujui."/>
+            <Label fx:id="lblInfo" styleClass="error-text" wrapText="true"/>
             <Button fx:id="btnMinta" text="Ajukan Permintaan Pengambilan" styleClass="btn-primary" onAction="#onMinta"/>
         </VBox>
     </VBox>

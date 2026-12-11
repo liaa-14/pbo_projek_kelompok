@@ -24,6 +24,7 @@
         </TableView>
         <HBox spacing="10">
             <Button text="Tandai Sudah Diambil / Tersedia" styleClass="btn-secondary" onAction="#onUbahStatus"/>
+            <Button text="Edit" styleClass="btn-secondary" onAction="#onEdit"/>
             <Button text="Hapus" styleClass="btn-danger" onAction="#onHapus"/>
         </HBox>
 

@@ -215,6 +215,10 @@
 .demo-text { -fx-text-fill: white; -fx-font-size: 12px; }
 .login-right { -fx-background-color: #F4FAF4; -fx-padding: 30; }
 
+/* ---------- tambahan revisi ---------- */
+.success-text { -fx-text-fill: #2E7D32; -fx-font-size: 12px; -fx-font-weight: bold; }
+.stat-value-small { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2E7D32; }
+
 /* ---------- info baris (detail) ---------- */
 .info-key { -fx-text-fill: #6B7F6B; -fx-font-weight: bold; }
 .info-value { -fx-text-fill: #1F2D1F; }

@@ -1,12 +1,12 @@
 package com.foodrescue;
 
 import com.foodrescue.model.*;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -14,6 +14,7 @@ import java.util.List;
  * Semua data dimuat ke List saat aplikasi mulai, dan ditulis ulang ke CSV setiap ada perubahan.
  */
 public class DataStore {
+
     public static final List<User> users = new ArrayList<>();
     public static final List<Makanan> makanan = new ArrayList<>();
     public static final List<Permintaan> permintaan = new ArrayList<>();
@@ -36,10 +37,14 @@ public class DataStore {
         List<String[]> hasil = new ArrayList<>();
         try {
             Path p = Paths.get(file);
-            if (!Files.exists(p)) return hasil;
+            if (!Files.exists(p)) {
+                return hasil;
+            }
             List<String> baris = Files.readAllLines(p);
-            for (int i = 1; i < baris.size(); i++) {      // baris 0 = header
-                if (!baris.get(i).isBlank()) hasil.add(baris.get(i).split(",", -1));
+            for (int i = 1; i < baris.size(); i++) { // baris 0 = header
+                if (!baris.get(i).isBlank()) {
+                    hasil.add(baris.get(i).split(",", -1));
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -60,22 +65,87 @@ public class DataStore {
     }
 
     private static void muat() {
+        boolean adaPasswordPolos = false;
         for (String[] f : baca(FILE_USER)) {
-            int id = Integer.parseInt(f[0]);
-            if (f[1].equals("PENYEDIA")) {
-                users.add(new Penyedia(id, f[2], f[3], f[4], f[5], f[6]));
-            } else {
-                users.add(new Penerima(id, f[2], f[3], f[4], f[5]));
+            if (!kolomCukup(f, 7, FILE_USER)) {
+                continue;
+            }
+            try {
+                int id = Integer.parseInt(f[0].trim());
+                String password = f[4];
+                if (!PasswordUtil.sudahHash(password)) { // data lama
+                    password = PasswordUtil.hash(password);
+                    adaPasswordPolos = true;
+                }
+                if (f[1].equals("PENYEDIA")) {
+                    users.add(new Penyedia(id, f[2], f[3], password, f[5], f[6]));
+                } else if (f[1].equals("PENERIMA")) {
+                    users.add(new Penerima(id, f[2], f[3], password, f[5]));
+                } else {
+                    lewati(FILE_USER, f);
+                }
+            } catch (RuntimeException e) {
+                lewati(FILE_USER, f);
             }
         }
+
         for (String[] f : baca(FILE_MAKANAN)) {
-            makanan.add(new Makanan(Integer.parseInt(f[0]), Integer.parseInt(f[1]), f[2],
-                    Integer.parseInt(f[3]), f[4], f[5], f[6], f[7], f[8]));
+            if (!kolomCukup(f, 9, FILE_MAKANAN)) {
+                continue;
+            }
+            try {
+                Makanan m = new Makanan(
+                        Integer.parseInt(f[0].trim()),
+                        Integer.parseInt(f[1].trim()),
+                        f[2],
+                        Integer.parseInt(f[3].trim()),
+                        f[4],
+                        f[5],
+                        f[6],
+                        f[7],
+                        f[8].trim()
+                );
+                m.getWaktuBatas(); // pastikan format tanggal benar
+                makanan.add(m);
+            } catch (RuntimeException e) {
+                lewati(FILE_MAKANAN, f);
+            }
         }
+
         for (String[] f : baca(FILE_PERMINTAAN)) {
-            permintaan.add(new Permintaan(Integer.parseInt(f[0]), Integer.parseInt(f[1]),
-                    Integer.parseInt(f[2]), Integer.parseInt(f[3]), f[4], f[5], f[6]));
+            if (!kolomCukup(f, 7, FILE_PERMINTAAN)) {
+                continue;
+            }
+            try {
+                permintaan.add(new Permintaan(
+                        Integer.parseInt(f[0].trim()),
+                        Integer.parseInt(f[1].trim()),
+                        Integer.parseInt(f[2].trim()),
+                        Integer.parseInt(f[3].trim()),
+                        f[4],
+                        f[5],
+                        f[6].trim()
+                ));
+            } catch (RuntimeException e) {
+                lewati(FILE_PERMINTAAN, f);
+            }
         }
+
+        if (adaPasswordPolos) {
+            simpanUsers(); // tulis ulang dalam bentuk hash
+        }
+    }
+
+    private static boolean kolomCukup(String[] f, int minimal, String file) {
+        if (f.length >= minimal) {
+            return true;
+        }
+        lewati(file, f);
+        return false;
+    }
+
+    private static void lewati(String file, String[] f) {
+        System.err.println("Baris rusak dilewati di " + file + ": " + String.join(",", f));
     }
 
     public static void simpanUsers() {
@@ -112,10 +182,32 @@ public class DataStore {
         simpanPermintaan();
     }
 
+    public static void hapusMakanan(Makanan m) {
+        makanan.remove(m);
+        simpanMakanan();
+    }
+
+    // ---------- akses data (hanya bisa dibaca) ----------
+    public static List<User> getUsers() {
+        return Collections.unmodifiableList(users);
+    }
+
+    public static List<Makanan> getMakanan() {
+        return Collections.unmodifiableList(makanan);
+    }
+
+    public static List<Permintaan> getPermintaan() {
+        return Collections.unmodifiableList(permintaan);
+    }
+
     // ---------- pencarian ----------
     public static User login(String email, String password) {
+        String hash = PasswordUtil.hash(password);
         for (User u : users) {
-            if (u.getEmail().equalsIgnoreCase(email.trim()) && u.getPassword().equals(password)) return u;
+            if (u.getEmail().equalsIgnoreCase(email.trim())
+                    && u.getPassword().equals(hash)) {
+                return u;
+            }
         }
         return null;
     }

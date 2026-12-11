@@ -15,6 +15,8 @@ public class Penyedia extends User {
 
     public String getNamaUsaha() { return namaUsaha; }
     public String getAlamat() { return alamat; }
+    public void setNamaUsaha(String namaUsaha) { this.namaUsaha = namaUsaha; }
+    public void setAlamat(String alamat) { this.alamat = alamat; }
 
     @Override public String getRole() { return "PENYEDIA"; }
     @Override public String getJudulDashboard() { return "Dashboard Penyedia"; }

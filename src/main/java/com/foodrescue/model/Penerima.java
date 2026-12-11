@@ -12,7 +12,8 @@ public class Penerima extends User {
     }
 
     public String getNoHp() { return noHp; }
-
+    public void setNoHp(String noHp) { this.noHp = noHp; }
+    
     @Override public String getRole() { return "PENERIMA"; }
     @Override public String getJudulDashboard() { return "Dashboard Penerima"; }
     @Override public String getJudulRiwayat() { return "Riwayat Pengambilan"; }

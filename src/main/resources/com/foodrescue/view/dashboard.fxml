@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.DashboardController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="18">
+        <VBox spacing="2">
+            <Label fx:id="lblJudul" styleClass="page-title"/>
+            <Label fx:id="lblSapa" styleClass="page-subtitle"/>
+        </VBox>
+        <TextField fx:id="txtCari" promptText="Cari nama makanan..." maxWidth="360"/>
+        <FlowPane fx:id="flowCards" hgap="18" vgap="18"/>
+        <Label fx:id="lblKosong" text="Makanan tidak ditemukan." styleClass="muted" visible="false" managed="false"/>
+    </VBox>
+</ScrollPane>

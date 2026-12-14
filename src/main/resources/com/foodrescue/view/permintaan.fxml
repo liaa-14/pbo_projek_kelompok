@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.PermintaanController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="18">
+        <VBox spacing="2">
+            <Label text="Permintaan Pengambilan" styleClass="page-title"/>
+            <Label text="Tentukan jumlah yang Anda butuhkan." styleClass="page-subtitle"/>
+        </VBox>
+        <VBox styleClass="card" spacing="12" maxWidth="640">
+            <Label fx:id="lblMakanan" styleClass="section-title" wrapText="true"/>
+            <Label fx:id="lblInfo" styleClass="muted" wrapText="true"/>
+            <Label text="Jumlah yang diminta" styleClass="field-label"/>
+            <TextField fx:id="txtJumlah" maxWidth="160"/>
+            <Label text="Catatan untuk penyedia (opsional)" styleClass="field-label"/>
+            <TextArea fx:id="txtCatatan" prefRowCount="3" wrapText="true"/>
+            <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
+            <HBox spacing="10">
+                <Button text="Kirim Permintaan" styleClass="btn-primary" onAction="#onKirim"/>
+                <Button text="Batal" styleClass="btn-secondary" onAction="#onBatal"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

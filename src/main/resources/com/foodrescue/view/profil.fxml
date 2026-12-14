@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodrescue.controller.ProfilController" fitToWidth="true" styleClass="page-scroll">
+    <VBox styleClass="page" spacing="18">
+        <Label text="Profil &amp; Statistik" styleClass="page-title"/>
+        <HBox spacing="16">
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label fx:id="lblStat" styleClass="stat-value-small" wrapText="true"/>
+                <Label fx:id="lblStatJudul" styleClass="stat-label"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label fx:id="lblTransaksi" styleClass="stat-value"/>
+                <Label text="Total Permintaan" styleClass="stat-label"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <Label fx:id="lblMenunggu" styleClass="stat-value"/>
+                <Label text="Permintaan Menunggu" styleClass="stat-label"/>
+            </VBox>
+        </HBox>
+        <VBox styleClass="card" maxWidth="640">
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <StackPane styleClass="avatar" minWidth="72" minHeight="72" prefWidth="72" prefHeight="72" maxWidth="72" maxHeight="72">
+                    <Label fx:id="lblInisial" styleClass="avatar-text"/>
+                </StackPane>
+                <VBox spacing="4">
+                    <Label fx:id="lblNama" styleClass="section-title"/>
+                    <Label fx:id="lblRole" styleClass="muted"/>
+                    <Label fx:id="lblEmail" styleClass="muted"/>
+                    <Label fx:id="lblInfo" wrapText="true"/>
+                </VBox>
+            </HBox>
+        </VBox>
+        <VBox styleClass="card" maxWidth="640" spacing="8">
+            <Label text="Edit Profil" styleClass="section-title"/>
+            <Label text="Nama lengkap" styleClass="field-label"/>
+            <TextField fx:id="txtNama"/>
+            <Label fx:id="lblExtra1" styleClass="field-label"/>
+            <TextField fx:id="txtExtra1"/>
+            <Label fx:id="lblExtra2" text="Alamat usaha" styleClass="field-label"/>
+            <TextField fx:id="txtExtra2"/>
+            <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
+            <Button text="Simpan Profil" styleClass="btn-primary" onAction="#onSimpanProfil"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

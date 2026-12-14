@@ -2,7 +2,6 @@ package com.foodrescue.model;
 
 import com.foodrescue.DataStore;
 
-/** INHERITANCE: Penyedia (restoran/penjual) mewarisi User. */
 public class Penyedia extends User {
     private String namaUsaha;
     private String alamat;

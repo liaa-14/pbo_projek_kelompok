@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class DataStore {
-
     public static final List<User> users = new ArrayList<>();
     public static final List<Makanan> makanan = new ArrayList<>();
     public static final List<Permintaan> permintaan = new ArrayList<>();

@@ -4,7 +4,6 @@ import com.foodrescue.DataStore;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** Data makanan berlebih. Atribut private (ENCAPSULATION). */
 public class Makanan {
 
     public static final String TERSEDIA = "Tersedia";
@@ -17,7 +16,7 @@ public class Makanan {
     private String nama;
     private int jumlah;
     private String satuan;
-    private String batas; // contoh: 2026-12-31 21:00
+    private String batas;
     private String lokasi;
     private String deskripsi;
     private String status;
@@ -75,7 +74,6 @@ public class Makanan {
         return status;
     }
 
-    /** Hanya menerima status yang sah (ENCAPSULATION). */
     public void setStatus(String status) {
         if (!TERSEDIA.equals(status) && !DIAMBIL.equals(status)) {
             throw new IllegalArgumentException("Status makanan tidak sah: " + status);
@@ -83,7 +81,6 @@ public class Makanan {
         this.status = status;
     }
 
-    /** Setter dengan validasi; jika jumlah 0 otomatis berstatus Sudah Diambil. */
     public void setJumlah(int jumlah) {
         if (jumlah < 0) {
             throw new IllegalArgumentException("Jumlah tidak boleh negatif.");
@@ -106,12 +103,10 @@ public class Makanan {
         return !getWaktuBatas().isAfter(LocalDateTime.now());
     }
 
-    /** Status Tersedia, stok ada, dan belum lewat batas konsumsi. */
     public boolean bisaDiminta() {
         return isTersedia() && !isKedaluwarsa();
     }
 
-    /** Teks status untuk ditampilkan di layar (tidak disimpan ke CSV). */
     public String getStatusTampil() {
         if (jumlah == 0) {
             return "Stok Habis";
@@ -122,7 +117,6 @@ public class Makanan {
         return status;
     }
 
-    /** UPDATE data makanan (dipakai fitur Edit). */
     public void perbarui(String nama, int jumlah, String satuan,
             String batas, String lokasi, String deskripsi) {
         boolean stokTadinyaHabis = this.jumlah == 0;

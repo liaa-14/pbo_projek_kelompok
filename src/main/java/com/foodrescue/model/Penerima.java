@@ -2,7 +2,6 @@ package com.foodrescue.model;
 
 import com.foodrescue.DataStore;
 
-/** INHERITANCE: Penerima (yang membutuhkan makanan) mewarisi User. */
 public class Penerima extends User {
     private String noHp;
 

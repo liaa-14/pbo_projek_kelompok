@@ -20,7 +20,6 @@ public class RiwayatController {
     @FXML private ComboBox<String> cbFilter;
     @FXML private TableView<Permintaan> tblRiwayat;
     @FXML private TableColumn<Permintaan, String> colTanggal, colMakanan, colPihak, colJumlah, colStatus;
-
     @FXML
     private void initialize() {
         lblJudul.setText(Main.user.getJudulRiwayat());
@@ -75,7 +74,6 @@ public class RiwayatController {
             }
         });
     }
-
     private String namaPihak(Permintaan p) {
         User u;
         if (Main.user.bolehMeminta()) {

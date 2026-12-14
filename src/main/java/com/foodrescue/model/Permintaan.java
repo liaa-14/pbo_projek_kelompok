@@ -2,7 +2,6 @@ package com.foodrescue.model;
 
 import com.foodrescue.DataStore;
 
-/** Permintaan pengambilan makanan oleh penerima. */
 public class Permintaan {
 
     public static final String MENUNGGU = "Menunggu";
@@ -15,7 +14,7 @@ public class Permintaan {
     private int jumlah;
     private String catatan;
     private String tanggal;
-    private String status; // MENUNGGU / DISETUJUI / DITOLAK
+    private String status; 
 
     public Permintaan(int id, int makananId, int penerimaId, int jumlah,
             String catatan, String tanggal, String status) {
@@ -60,7 +59,6 @@ public class Permintaan {
         return status;
     }
 
-    /** Hanya menerima status yang sah (ENCAPSULATION). */
     public void setStatus(String status) {
         if (!MENUNGGU.equals(status) && !DISETUJUI.equals(status)
                 && !DITOLAK.equals(status)) {

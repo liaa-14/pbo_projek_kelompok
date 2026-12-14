@@ -21,7 +21,6 @@ public class ProfilController {
     @FXML private Label lblStatJudul, lblStat, lblTransaksi, lblMenunggu;
     @FXML private Label lblExtra1, lblExtra2, lblError;
     @FXML private TextField txtNama, txtExtra1, txtExtra2;
-
     @FXML
     private void initialize() {
         User u = Main.user;
@@ -99,7 +98,6 @@ public class ProfilController {
         } else if (Main.user instanceof Penerima r) {
             r.setNoHp(e1);
         }
-
         DataStore.simpanUsers();
         Main.info("Profil berhasil diperbarui.");
         Main.showMain(); // muat ulang supaya nama di sidebar ikut berubah

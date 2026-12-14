@@ -22,7 +22,6 @@ public class InputMakananController {
     @FXML private TextArea txtDeskripsi;
     @FXML private Label lblError, lblJudul;
     @FXML private Button btnSimpan;
-
     private Makanan diedit; 
 
     @FXML

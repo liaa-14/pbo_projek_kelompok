@@ -1,10 +1,5 @@
 package com.foodrescue.model;
 
-/**
- * ABSTRACTION  : User adalah class abstract (tidak bisa di-new langsung).
- * ENCAPSULATION: atribut private, diakses lewat getter/setter.
- * Subclass: Penyedia dan Penerima (INHERITANCE).
- */
 public abstract class User {
     private int id;
     private String nama;
@@ -25,7 +20,6 @@ public abstract class User {
     public String getEmail() { return email; }
     public String getPassword() { return password; }
 
-    // Method abstract: wajib di-override subclass (POLYMORPHISM)
     public abstract String getRole();
     public abstract String getJudulDashboard();
     public abstract String getJudulRiwayat();
@@ -35,7 +29,6 @@ public abstract class User {
     public abstract boolean terkait(Permintaan p);
     public abstract String toCsv();
 
-    // Method biasa yang boleh di-override
     public String getNamaTampil() {
         return nama;
     }
